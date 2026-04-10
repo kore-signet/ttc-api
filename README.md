@@ -1,5 +1,9 @@
 # simple api for Toronto Transit Commission (TTC) ETAs 
 
+hosted versions:
+- https://ttc.belgard.online
+- https://ttc-http.belgard.online (no https)
+
 ## routes
 
 ### `GET /ttc/etas/<stop_code>` 
