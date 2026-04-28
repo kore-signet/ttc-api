@@ -85,6 +85,47 @@ impl AgencyInfo for GoTransit {
     }
 }
 
+#[derive(Clone)]
+pub struct UnionPearson {
+    gtfs_vehicles: String,
+    gtfs_tripupdates: String,
+}
+
+impl UnionPearson {
+    pub fn new(api_key: String) -> UnionPearson {
+        UnionPearson {
+            gtfs_tripupdates: format!(
+                "https://api.openmetrolinx.com/OpenDataAPI/api/V1/UP/Gtfs.proto/Feed/TripUpdates?key={api_key}"
+            ),
+            gtfs_vehicles: format!(
+                "https://api.openmetrolinx.com/OpenDataAPI/api/V1/UP/Gtfs.proto/Feed/VehiclePosition?key={api_key}"
+            ),
+        }
+    }
+}
+
+impl AgencyInfo for UnionPearson {
+    fn gtfs_descriptor(&self) -> &str {
+        "https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/UP-GTFS.zip"
+    }
+
+    fn vehicles_feed(&self) -> &str {
+        &self.gtfs_vehicles
+    }
+
+    fn updates_feed(&self) -> &str {
+        &self.gtfs_tripupdates
+    }
+
+    fn rt_refresh_interval(&self) -> Duration {
+        Duration::from_secs(60)
+    }
+
+    fn full_refresh_interval(&self) -> Duration {
+        Duration::from_hours(24)
+    }
+}
+
 pub struct AgencyState<A: AgencyInfo> {
     info: Arc<A>,
     pub gtfs: Arc<ArcSwap<GtfsData>>,

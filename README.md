@@ -1,12 +1,13 @@
-# simple api for Toronto Transit Commission (TTC) & GO Transit ETAs 
+# simple api for Toronto Transit Commission (TTC), GO Transit & UP Express ETAs 
 
 hosted versions:
 - https://ttc.belgard.online
 - https://ttc-http.belgard.online (no https)
 
 ## supported agencies
-- `ttc`
-- `go`
+- `ttc` (Toronto Transit Commission)
+- `go` (GO Transit)
+- `up` (Union-Pearson Express)
 
 ## routes
 
@@ -218,3 +219,10 @@ see [gtfs-realtime::VehiclePosition](https://docs.rs/gtfs-realtime/latest/gtfs_r
   "multi_carriage_details": []
 }
 ```
+
+## stop codes for UP Express
+- Weston: WE
+- Union Station: UN
+- Pearson Airport: PA
+- Mount Dennis: MD
+- Bloor: BL
