@@ -1,13 +1,19 @@
-# simple api for Toronto Transit Commission (TTC) ETAs 
+# simple api for Toronto Transit Commission (TTC) & GO Transit ETAs 
 
 hosted versions:
 - https://ttc.belgard.online
 - https://ttc-http.belgard.online (no https)
 
+## supported agencies
+- `ttc`
+- `go`
+
 ## routes
 
-### `GET /ttc/etas/<stop_code>` 
-uses stop code as available on ttc stop signs. data refreshed every 30s
+### `GET /<agency>/etas/<stop_code>` | `GET /<agency>/etas/by_id/<stop_id>`
+
+**TTC**: use stop code as available on ttc stop signs. data refreshed every 30s
+**GO**: use stop id as available on GO transit website with the by_id version of the endpoint. data refreshed every 60s
 
 #### schema
 ```rust
@@ -17,7 +23,8 @@ pub struct IncomingEta {
     pub trip_id: u32,
     pub route_id: str,
     pub headsign: str,
-    pub time: i64, // arrival_time
+    pub arrival_time: Option<i64>, 
+    pub departure_time: Option<i64>,
     pub bikes_allowed: gtfs_structures::BikesAllowedType,
     pub stop_wheelchair_boarding: gtfs_structures::Availability,
     pub vehicle: Option<LimitedVehicleData>
@@ -57,14 +64,14 @@ pub struct LimitedVehicleData {
 ]
 ```
 
-### `GET /ttc/stop/by_code/<stop_code>`
+### `GET /<agency>/stop/by_code/<stop_code>`
 uses stop code as available on ttc stop signs. data refreshed infrequently (once every 24 hours)
 
 #### schema
 see [gtfs-structures::Stop](https://docs.rs/gtfs-structures/latest/gtfs_structures/struct.Stop.html)
 
 #### sample
-`/ttc/stop/by_code/6864`:
+`/<agency>/stop/by_code/6864`:
 ```json
 {
   "stop_id": "24",
@@ -85,17 +92,17 @@ see [gtfs-structures::Stop](https://docs.rs/gtfs-structures/latest/gtfs_structur
 }
 ```
 
-### `GET /ttc/stop/by_id/<stop_id>`
+### `GET /<agency>/stop/by_id/<stop_id>`
 same as prior route, but uses GTFS id instead of human-facing stop code.
 
-### `GET /ttc/trip/<trip_id>`
+### `GET /<agency>/trip/<trip_id>`
 data refreshed infrequently (once every 24 hours).
 
 #### schema
 see [gtfs-structures::Trip](https://docs.rs/gtfs-structures/latest/gtfs_structures/struct.Trip.html)
 
 #### sample
-`/ttc/trip/123532020`:
+`/<agency>/trip/123532020`:
 ```json
 {
   "id": "123532020",
@@ -144,14 +151,14 @@ see [gtfs-structures::Trip](https://docs.rs/gtfs-structures/latest/gtfs_structur
 }
 ```
 
-### `GET /ttc/route/<route_id>`
+### `GET /<agency>/route/<route_id>`
 data refreshed infrequently (once every 24 hours).
 
 #### schema
 see [gtfs-structures::Route](https://docs.rs/gtfs-structures/latest/gtfs_structures/struct.Route.html)
 
 #### sample
-`/ttc/route/509`:
+`/<agency>/route/509`:
 ```json
 {
   "route_id": "509",
@@ -169,14 +176,14 @@ see [gtfs-structures::Route](https://docs.rs/gtfs-structures/latest/gtfs_structu
 }
 ```
 
-### `GET /ttc/vehicle/<vehicle_id>`
+### `GET /<agency>/vehicle/<vehicle_id>`
 data refreshed every 30 seconds.
 
 #### schema
 see [gtfs-realtime::VehiclePosition](https://docs.rs/gtfs-realtime/latest/gtfs_realtime/struct.VehiclePosition.html)
 
 #### sample
-`/ttc/vehicle/4410`:
+`/<agency>/vehicle/4410`:
 ```json
 {
   "trip": {

@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+ahash = "0.8.12"
 anyhow = "1.0.102"
 arc-swap = "1.9.1"
 axum = { version = "0.8.8", features = ["macros"] }
