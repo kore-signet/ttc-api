@@ -46,7 +46,7 @@ async fn main() {
     let mut tasks = JoinSet::new();
     state.ttc.spawn_tasks(&mut tasks).await;
     state.go.spawn_tasks(&mut tasks).await;
-    state.up.spawn_tasks(&mut tasks);
+    state.up.spawn_tasks(&mut tasks).await;
 
     let router = router
         // .nest("/ttc/", ttc_router)
